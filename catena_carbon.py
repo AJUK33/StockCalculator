@@ -36,27 +36,16 @@ from catena_functions import (
 #  Edit the settings below before running. CLI arguments override these.
 # ════════════════════════════════════════════════════════════════════════
 
-LOCATION = "home"   # "home" or "work"
-ROOTS = {
-    "home": r"C:\Users\Alexander\OneDrive - KU Leuven",
-    "work": r"C:\Users\u0161510\OneDrive - KU Leuven",
-}
-ROOT = ROOTS[LOCATION]
-if not os.path.isdir(ROOT):
-    raise FileNotFoundError(f"OneDrive folder not found for LOCATION = '{LOCATION}': {ROOT}\n"
-                            "Switch LOCATION to the other machine or correct ROOTS.")
-FIGS = os.path.join(ROOT, "Publication_01", "Figures")
-
-IMAGE       = os.path.join(ROOT, "Publication_01", "Figures","Spearman", "OtherSites", "Dee_Craig An Lochain_StockTake.png")
+IMAGE       = None  # Set an image path here or provide it on the command line.
 NAME        = r"Dee - Craig An Lochain"
 # Set either to None (or "none") to skip it. Without both files, %C and BD
 # come from FACIES_PROPERTIES below (and any --params overrides).
-CN_FILE     = None #os.path.join(FIGS, "Input", "CN_Kerkhoven.xlsx")
-BD_FILE     = None #os.path.join(FIGS, "Input", "BD_Kerkhoven.xlsx")
+CN_FILE     = None
+BD_FILE     = None
 
 # ── Output ───────────────────────────────────────────────────────────
-OUTDIR      = os.path.join(FIGS, "StockCalc")
-XLSX        = os.path.join(FIGS, "StockCalc", "ReCarbonStockCalc.xlsx")
+OUTDIR      = "."
+XLSX        = "ReCarbonStockCalc.xlsx"
 
 # ── Axis calibration ────────────────────────────────────────────────
 #  Read the tick spacing from the axis labels on your catena image.
@@ -78,7 +67,7 @@ DPI         = 200           # DPI for matplotlib chart exports
 #  Priority: FP_WIDTH (or --fp-width) > FP_XLSX lookup > detection from image.
 #  FP_WIDTH = None looks the site up in FP_XLSX by NAME; a number forces it.
 FP_WIDTH    = None
-FP_XLSX     = os.path.join(FIGS, "StreamPower", "stream_power_calculator.xlsx")
+FP_XLSX     = None
 
 # ── Facies to detect ────────────────────────────────────────────────
 #  Only these facies will be looked for by the classifier.
